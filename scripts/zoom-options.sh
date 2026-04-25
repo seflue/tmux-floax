@@ -36,7 +36,9 @@ reset_size() {
 
 unlock_bindings() {
     set_bindings
-    change_popup_title "$FLOAX_TITLE"
+    # Re-read the configured title fresh; FLOAX_TITLE in the env was
+    # overwritten by lock_bindings and would otherwise restore the locked text.
+    change_popup_title "$(tmux_option_or_fallback '@floax-title' "$DEFAULT_TITLE")"
 }
 
 lock_bindings() {

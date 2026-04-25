@@ -17,4 +17,10 @@ tmux setenv -g FLOAX_CHANGE_PATH "$(tmux_option_or_fallback '@floax-change-path'
 tmux setenv -g FLOAX_SHELL_COMMANDS "$(tmux_option_or_fallback '@floax-shell-commands' 'zsh bash fish sh dash ksh')"
 tmux setenv -g FLOAX_SESSION_NAME "$(tmux_option_or_fallback '@floax-session-name' "${DEFAULT_SESSION_NAME}")"
 
+tmux setenv -g FLOAX_BIND_SNAP_LEFT   "$(tmux_option_or_fallback '@floax-bind-snap-left'   'C-M-h')"
+tmux setenv -g FLOAX_BIND_SNAP_DOWN   "$(tmux_option_or_fallback '@floax-bind-snap-down'   'C-M-j')"
+tmux setenv -g FLOAX_BIND_SNAP_UP     "$(tmux_option_or_fallback '@floax-bind-snap-up'     'C-M-k')"
+tmux setenv -g FLOAX_BIND_SNAP_RIGHT  "$(tmux_option_or_fallback '@floax-bind-snap-right'  'C-M-l')"
+tmux setenv -g FLOAX_BIND_SNAP_CENTER "$(tmux_option_or_fallback '@floax-bind-snap-center' 'C-M-c')"
+
 eval "$(tmux showenv -s)"

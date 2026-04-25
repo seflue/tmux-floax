@@ -88,6 +88,18 @@ set -g @floax-session-name 'some-other-session-name'
 
 # Change the title of the floating window
 set -g @floax-title 'floax'
+
+# Snap-to-edge bindings, only active while the floating pane is open.
+# Each binding re-opens the popup at half size, anchored to one edge of the
+# screen, so you can peek at the context underneath. Press `<prefix>+p`
+# (or your @floax-bind) to close it; the next open is centered again
+# (snap state is not persisted).
+set -g @floax-bind-snap-left   'C-M-h'
+set -g @floax-bind-snap-down   'C-M-j'
+set -g @floax-bind-snap-up     'C-M-k'
+set -g @floax-bind-snap-right  'C-M-l'
+# Center resets the popup to its default geometry (@floax-width x @floax-height).
+set -g @floax-bind-snap-center 'C-M-c'
 ```
 
 ## Known issues 🐞

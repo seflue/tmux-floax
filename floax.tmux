@@ -32,5 +32,6 @@ tmux setenv -g FLOAX_BIND_TOGGLE_AUTOCD "$(tmux_option_or_fallback '@floax-bind-
 tmux setenv -g FLOAX_BIND_TOGGLE_TITLE  "$(tmux_option_or_fallback '@floax-bind-toggle-title'  'C-M-t')"
 
 tmux setenv -g FLOAX_TITLE_VISIBLE "$(tmux_option_or_fallback '@floax-title-visible' 'false')"
+tmux setenv -g FLOAX_TITLE_ASCII   "$(tmux_option_or_fallback '@floax-title-ascii'   'false')"
 
 eval "$(tmux showenv -s)"

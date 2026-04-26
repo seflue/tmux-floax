@@ -86,14 +86,37 @@ set -g @floax-shell-commands 'zsh bash fish sh dash ksh'
 # You can modify the session name with this option:
 set -g @floax-session-name 'some-other-session-name'
 
-# Change the title of the floating window
+# Override the popup title with a static string. By default floax builds
+# a dynamic title that lists every keybinding and shows the live auto-cd
+# state (on/off, colored). Setting this option replaces the whole title
+# with your text — no live state, no toggle hint. Leave unset to keep
+# the built-in cheatsheet.
 set -g @floax-title 'floax'
 
+# The title cheatsheet starts hidden by default; press C-M-t inside the
+# popup to show or hide it. Set to 'true' to start with the cheatsheet
+# visible.
+set -g @floax-title-visible 'false'
+
+# Use ASCII glyphs instead of Nerdfont icons in the cheatsheet. Useful
+# when your terminal font does not have Nerdfont coverage. Standard
+# unicode arrows (← ↓ ↑ →) are kept either way.
+set -g @floax-title-ascii 'false'
+
+# Toggle whether opening floax sends `cd <path>` into the popup shell.
+# Flips FLOAX_CHANGE_PATH at runtime; the title's auto-cd indicator
+# updates immediately.
+set -g @floax-bind-toggle-autocd 'C-M-a'
+
+# Toggle the title cheatsheet between the slim hint and the full
+# keybinding list.
+set -g @floax-bind-toggle-title 'C-M-t'
+
 # Snap-to-edge bindings, only active while the floating pane is open.
-# Each binding re-opens the popup at half size, anchored to one edge of the
-# screen, so you can peek at the context underneath. Press `<prefix>+p`
-# (or your @floax-bind) to close it; the next open is centered again
-# (snap state is not persisted).
+# Each binding re-opens the popup at half size, anchored to one edge
+# of the screen, so you can peek at the context underneath. The chosen
+# edge is remembered, so closing and reopening returns to the same
+# layout; the center binding explicitly resets to the default geometry.
 set -g @floax-bind-snap-left   'C-M-h'
 set -g @floax-bind-snap-down   'C-M-j'
 set -g @floax-bind-snap-up     'C-M-k'

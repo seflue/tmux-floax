@@ -30,6 +30,7 @@ FLOAX_BIND_SNAP_DOWN=$(envvar_value FLOAX_BIND_SNAP_DOWN)
 FLOAX_BIND_SNAP_UP=$(envvar_value FLOAX_BIND_SNAP_UP)
 FLOAX_BIND_SNAP_RIGHT=$(envvar_value FLOAX_BIND_SNAP_RIGHT)
 FLOAX_BIND_SNAP_CENTER=$(envvar_value FLOAX_BIND_SNAP_CENTER)
+FLOAX_BIND_TOGGLE_AUTOCD=$(envvar_value FLOAX_BIND_TOGGLE_AUTOCD)
 
 set_bindings() {
   tmux bind -n C-M-s run "$CURRENT_DIR/zoom-options.sh in"
@@ -44,6 +45,7 @@ set_bindings() {
   tmux bind -n "$FLOAX_BIND_SNAP_UP" run "$CURRENT_DIR/snap.sh up"
   tmux bind -n "$FLOAX_BIND_SNAP_RIGHT" run "$CURRENT_DIR/snap.sh right"
   tmux bind -n "$FLOAX_BIND_SNAP_CENTER" run "$CURRENT_DIR/snap.sh center"
+  tmux bind -n "$FLOAX_BIND_TOGGLE_AUTOCD" run "$CURRENT_DIR/toggle-autocd.sh"
 }
 
 unset_bindings() {
@@ -59,6 +61,7 @@ unset_bindings() {
   tmux unbind -n "$FLOAX_BIND_SNAP_UP"
   tmux unbind -n "$FLOAX_BIND_SNAP_RIGHT"
   tmux unbind -n "$FLOAX_BIND_SNAP_CENTER"
+  tmux unbind -n "$FLOAX_BIND_TOGGLE_AUTOCD"
 }
 
 tmux_version() {

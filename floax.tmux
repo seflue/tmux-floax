@@ -23,4 +23,6 @@ tmux setenv -g FLOAX_BIND_SNAP_UP     "$(tmux_option_or_fallback '@floax-bind-sn
 tmux setenv -g FLOAX_BIND_SNAP_RIGHT  "$(tmux_option_or_fallback '@floax-bind-snap-right'  'C-M-l')"
 tmux setenv -g FLOAX_BIND_SNAP_CENTER "$(tmux_option_or_fallback '@floax-bind-snap-center' 'C-M-c')"
 
+tmux setenv -g FLOAX_BIND_TOGGLE_AUTOCD "$(tmux_option_or_fallback '@floax-bind-toggle-autocd' 'C-M-a')"
+
 eval "$(tmux showenv -s)"

@@ -19,8 +19,11 @@ fi
 
 tmux setenv -g FLOAX_SNAP_STATE "$direction"
 
-if [ -z "$FLOAX_TITLE" ]; then
-    FLOAX_TITLE="$DEFAULT_TITLE"
+title_visible=$(envvar_value FLOAX_TITLE_VISIBLE)
+if [ "$title_visible" = "false" ]; then
+    FLOAX_TITLE=$(build_minimal_title)
+elif [ -z "$FLOAX_TITLE" ]; then
+    FLOAX_TITLE=$(build_default_title)
 fi
 if [ -z "$FLOAX_SESSION_NAME" ]; then
     FLOAX_SESSION_NAME="$DEFAULT_SESSION_NAME"

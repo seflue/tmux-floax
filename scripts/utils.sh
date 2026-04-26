@@ -22,7 +22,6 @@ FLOAX_CHANGE_PATH=$(envvar_value FLOAX_CHANGE_PATH)
 FLOAX_SHELL_COMMANDS=$(envvar_value FLOAX_SHELL_COMMANDS)
 FLOAX_TITLE=$(envvar_value FLOAX_TITLE)
 source "$CURRENT_DIR/title.sh"
-DEFAULT_TITLE=$(build_default_title)
 FLOAX_SESSION_NAME=$(envvar_value FLOAX_SESSION_NAME)
 DEFAULT_SESSION_NAME='scratch'
 FLOAX_BIND_SNAP_LEFT=$(envvar_value FLOAX_BIND_SNAP_LEFT)
@@ -31,6 +30,7 @@ FLOAX_BIND_SNAP_UP=$(envvar_value FLOAX_BIND_SNAP_UP)
 FLOAX_BIND_SNAP_RIGHT=$(envvar_value FLOAX_BIND_SNAP_RIGHT)
 FLOAX_BIND_SNAP_CENTER=$(envvar_value FLOAX_BIND_SNAP_CENTER)
 FLOAX_BIND_TOGGLE_AUTOCD=$(envvar_value FLOAX_BIND_TOGGLE_AUTOCD)
+FLOAX_BIND_TOGGLE_TITLE=$(envvar_value FLOAX_BIND_TOGGLE_TITLE)
 
 set_bindings() {
   tmux bind -n C-M-s run "$CURRENT_DIR/zoom-options.sh in"
@@ -46,6 +46,7 @@ set_bindings() {
   tmux bind -n "$FLOAX_BIND_SNAP_RIGHT" run "$CURRENT_DIR/snap.sh right"
   tmux bind -n "$FLOAX_BIND_SNAP_CENTER" run "$CURRENT_DIR/snap.sh center"
   tmux bind -n "$FLOAX_BIND_TOGGLE_AUTOCD" run "$CURRENT_DIR/toggle-autocd.sh"
+  tmux bind -n "$FLOAX_BIND_TOGGLE_TITLE"  run "$CURRENT_DIR/toggle-title.sh"
 }
 
 unset_bindings() {
@@ -62,6 +63,7 @@ unset_bindings() {
   tmux unbind -n "$FLOAX_BIND_SNAP_RIGHT"
   tmux unbind -n "$FLOAX_BIND_SNAP_CENTER"
   tmux unbind -n "$FLOAX_BIND_TOGGLE_AUTOCD"
+  tmux unbind -n "$FLOAX_BIND_TOGGLE_TITLE"
 }
 
 tmux_version() {
@@ -158,9 +160,15 @@ pop() {
   FLOAX_WIDTH=$(envvar_value FLOAX_WIDTH)
   FLOAX_HEIGHT=$(envvar_value FLOAX_HEIGHT)
 
-  FLOAX_TITLE=$(envvar_value FLOAX_TITLE)
-  if [ -z "$FLOAX_TITLE" ]; then
-    FLOAX_TITLE="$DEFAULT_TITLE"
+  local title_visible
+  title_visible=$(envvar_value FLOAX_TITLE_VISIBLE)
+  if [ "$title_visible" = "false" ]; then
+    FLOAX_TITLE=$(build_minimal_title)
+  else
+    FLOAX_TITLE=$(envvar_value FLOAX_TITLE)
+    if [ -z "$FLOAX_TITLE" ]; then
+      FLOAX_TITLE=$(build_default_title)
+    fi
   fi
 
   FLOAX_SESSION_NAME=$(envvar_value FLOAX_SESSION_NAME)

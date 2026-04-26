@@ -5,25 +5,6 @@ source "$CURRENT_DIR/utils.sh"
 
 direction=$1
 
-# Read dimensions from the originating client. Inside the floax popup,
-# `#{client_width}` would report the popup's size, not the terminal's.
-origin_session=$(envvar_value ORIGIN_SESSION)
-real_w=""
-real_h=""
-if [ -n "$origin_session" ]; then
-    real_w=$(tmux list-clients -t "$origin_session" -F '#{client_width}' 2>/dev/null | head -1)
-    real_h=$(tmux list-clients -t "$origin_session" -F '#{client_height}' 2>/dev/null | head -1)
-fi
-if [ -z "$real_w" ] || [ -z "$real_h" ]; then
-    real_w=$(tmux display -p '#{client_width}')
-    real_h=$(tmux display -p '#{client_height}')
-fi
-
-half_w=$((real_w / 2))
-half_h=$((real_h / 2))
-right_x=$((real_w - half_w))
-bottom_y=$((real_h - 1))
-
 # Coordinate notes (see tmux cmd-display-menu.c):
 # -y is the bottom edge of the popup in top-down screen coords (y=0 = top
 #    row); tmux subtracts h internally, so y=0 anchors the popup top, and
@@ -31,17 +12,12 @@ bottom_y=$((real_h - 1))
 # -x is the left edge. The `R` shortcut resolves to popup_pane_right, i.e.
 #    the right edge of the calling pane, not the terminal, so we compute
 #    the column ourselves.
-case "$direction" in
-    left)   px=0          ; py=$half_h    ; pw=$half_w       ; ph=$real_h       ;;
-    right)  px=$right_x   ; py=$half_h    ; pw=$half_w       ; ph=$real_h       ;;
-    up)     px=$half_w    ; py=0          ; pw=$real_w       ; ph=$half_h       ;;
-    down)   px=$half_w    ; py=$bottom_y  ; pw=$real_w       ; ph=$half_h       ;;
-    center) px=C          ; py=C          ; pw=$FLOAX_WIDTH  ; ph=$FLOAX_HEIGHT ;;
-    *)
-        tmux display-message "floax-snap: unknown direction '$direction'"
-        exit 1
-        ;;
-esac
+if ! compute_snap_geometry "$direction"; then
+    tmux display-message "floax-snap: unknown direction '$direction'"
+    exit 1
+fi
+
+tmux setenv -g FLOAX_SNAP_STATE "$direction"
 
 if [ -z "$FLOAX_TITLE" ]; then
     FLOAX_TITLE="$DEFAULT_TITLE"
@@ -59,8 +35,8 @@ tmux popup \
     -S fg="$FLOAX_BORDER_COLOR" \
     -s fg="$FLOAX_TEXT_COLOR" \
     -T "$FLOAX_TITLE" \
-    -x "$px" -y "$py" \
-    -w "$pw" -h "$ph" \
+    -x "$SNAP_PX" -y "$SNAP_PY" \
+    -w "$SNAP_PW" -h "$SNAP_PH" \
     -b rounded \
     -E \
     "tmux attach-session -t \"$FLOAX_SESSION_NAME\""

@@ -85,6 +85,35 @@ is_tmux_version_supported() {
   return 1
 }
 
+compute_snap_geometry() {
+  local direction=$1
+  local origin_session real_w real_h half_w half_h right_x bottom_y
+  origin_session=$(envvar_value ORIGIN_SESSION)
+  real_w=""
+  real_h=""
+  if [ -n "$origin_session" ]; then
+    real_w=$(tmux list-clients -t "$origin_session" -F '#{client_width}' 2>/dev/null | head -1)
+    real_h=$(tmux list-clients -t "$origin_session" -F '#{client_height}' 2>/dev/null | head -1)
+  fi
+  if [ -z "$real_w" ] || [ -z "$real_h" ]; then
+    real_w=$(tmux display -p '#{client_width}')
+    real_h=$(tmux display -p '#{client_height}')
+  fi
+  half_w=$((real_w / 2))
+  half_h=$((real_h / 2))
+  right_x=$((real_w - half_w))
+  bottom_y=$((real_h - 1))
+  case "$direction" in
+    left)   SNAP_PX=0;        SNAP_PY=$half_h;   SNAP_PW=$half_w;      SNAP_PH=$real_h ;;
+    right)  SNAP_PX=$right_x; SNAP_PY=$half_h;   SNAP_PW=$half_w;      SNAP_PH=$real_h ;;
+    up)     SNAP_PX=$half_w;  SNAP_PY=0;         SNAP_PW=$real_w;      SNAP_PH=$half_h ;;
+    down)   SNAP_PX=$half_w;  SNAP_PY=$bottom_y; SNAP_PW=$real_w;      SNAP_PH=$half_h ;;
+    center|"") SNAP_PX=C;     SNAP_PY=C;         SNAP_PW=$FLOAX_WIDTH; SNAP_PH=$FLOAX_HEIGHT ;;
+    *) return 1 ;;
+  esac
+  return 0
+}
+
 tmux_popup() {
   if [ -z "$FLOAX_SESSION_NAME" ]; then
     FLOAX_SESSION_NAME="$DEFAULT_SESSION_NAME"
@@ -139,13 +168,19 @@ pop() {
     FLOAX_SESSION_NAME="$DEFAULT_SESSION_NAME"
   fi
 
+  local snap_state
+  snap_state=$(envvar_value FLOAX_SNAP_STATE)
+  if ! compute_snap_geometry "$snap_state"; then
+    compute_snap_geometry center
+  fi
+
   tmux set-option -t "$FLOAX_SESSION_NAME" detach-on-destroy on
   tmux popup \
     -S fg="$FLOAX_BORDER_COLOR" \
     -s fg="$FLOAX_TEXT_COLOR" \
     -T "$FLOAX_TITLE" \
-    -w "$FLOAX_WIDTH" \
-    -h "$FLOAX_HEIGHT" \
+    -x "$SNAP_PX" -y "$SNAP_PY" \
+    -w "$SNAP_PW" -h "$SNAP_PH" \
     -b rounded \
     -E \
     "tmux attach-session -t \"$FLOAX_SESSION_NAME\""

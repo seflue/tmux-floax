@@ -21,8 +21,8 @@ CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FLOAX_CHANGE_PATH=$(envvar_value FLOAX_CHANGE_PATH)
 FLOAX_SHELL_COMMANDS=$(envvar_value FLOAX_SHELL_COMMANDS)
 FLOAX_TITLE=$(envvar_value FLOAX_TITLE)
-# <sep> C-M-h ←  <sep> C-M-j ↓  <sep> C-M-k ↑  <sep> C-M-l →  <sep> C-M-c ⌖
-DEFAULT_TITLE='FloaX: C-M-s 󰘕   C-M-b 󰁌   C-M-f 󰊓   C-M-r 󰑓   C-M-e 󱂬   C-M-d    C-M-h ←   C-M-j ↓   C-M-k ↑   C-M-l →   C-M-c ⌖ '
+source "$CURRENT_DIR/title.sh"
+DEFAULT_TITLE=$(build_default_title)
 FLOAX_SESSION_NAME=$(envvar_value FLOAX_SESSION_NAME)
 DEFAULT_SESSION_NAME='scratch'
 FLOAX_BIND_SNAP_LEFT=$(envvar_value FLOAX_BIND_SNAP_LEFT)
